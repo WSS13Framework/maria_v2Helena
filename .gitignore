@@ -1,8 +1,5 @@
-.env
-venv/
 *.pyc
-__pycache__/
-data/trades.db
+__pycache__
 logs/*.log
-bot.pid
-nohup.out
+*.bak
+*.tmp

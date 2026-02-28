@@ -1,0 +1,10 @@
+[
+    {
+        "id": "INV001",
+        "name": "marcus",
+        "api_key": "ZLNS4HWphYvea2TTLlCa2oL6H4SGsFPeOw64cIusWnY4hVGna0AncHWgU55JIQCu",
+        "api_secret": "UcWIdHuFhkkcGgczYu3l4kyvSHxCdGzaKWDNU89guIMdlLZBEnkxUTyebkLUNTn9",
+        "initial_capital": 300.0,
+        "active": true
+    }
+]

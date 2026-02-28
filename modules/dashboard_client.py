@@ -11,7 +11,7 @@ import requests
 from datetime import datetime
 from dotenv import load_dotenv
 
-load_dotenv()
+load_dotenv(override=True)
 
 logger = logging.getLogger("MH.DashboardClient")
 
@@ -127,19 +127,40 @@ class DashboardClient:
         }
         return self._post("/capital", payload)
 
-    def send_alert(self, investor_id: str, alert_type: str, message: str, severity: str = "warning") -> dict:
+    def send_alert(
+        self, 
+        investor_id: str, 
+        alert_type: str, 
+        message: str, 
+        title: str = None,
+        severity: str = "warning"
+    ) -> dict:
         """
         Envia um alerta para o dashboard.
 
         Args:
-            investor_id: ID do investidor (ou "SYSTEM" para alertas globais)
+        investor_id: ID do investidor (ou "SYSTEM" para alertas globais)
             alert_type: Tipo do alerta (circuit_breaker, api_failure, drawdown, etc.)
-            message: Mensagem descritiva
+            message: Mensagem descritiva (obrigatória)
+            title: Título do alerta (obrigatório, usa alert_type como fallback)
             severity: "info", "warning", "critical"
         """
+        # Gerar título padrão se não fornecido
+        if not title:
+            title_map = {
+                "circuit_breaker": "🛑 Circuit Breaker Ativado",
+                "api_failure": "⚠️ Falha na API",
+                "drawdown": "📉 Drawdown Crítico",
+                "low_capital": "💰 Capital Insuficiente",
+                "high_risk": "⚡ Risco Elevado",
+                "system_error": "🔴 Erro do Sistema"
+            }
+            title = title_map.get(alert_type, f"Alerta: {alert_type}")
+        
         payload = {
             "investorCode": investor_id,
             "type": alert_type,
+            "title": title,  # ← NOVO CAMPO OBRIGATÓRIO
             "message": message,
             "severity": severity
         }

@@ -250,6 +250,12 @@ class RiskManager:
     def get_status(self) -> dict:
         """Retorna o status completo do gerenciador de risco."""
         self._check_new_day()
+        
+        # Calcular drawdown diário
+        daily_drawdown_pct = 0.0
+        if self._daily_pnl < 0 and self._daily_start_capital > 0:
+            daily_drawdown_pct = (abs(self._daily_pnl) / self._daily_start_capital) * 100
+        
         return {
             'investor_id': self.investor_id,
             'initial_capital': self.initial_capital,
@@ -257,7 +263,9 @@ class RiskManager:
             'high_water_mark': self.high_water_mark,
             'total_return_pct': ((self.current_capital - self.initial_capital) / self.initial_capital) * 100,
             'total_drawdown_pct': self._get_total_drawdown_pct() * 100,
+            'daily_drawdown_pct': daily_drawdown_pct,  # ← NOVO CAMPO
             'daily_pnl': self._daily_pnl,
+            'daily_start_capital': self._daily_start_capital,  # ← NOVO CAMPO (ajuda debug)
             'daily_trades': self._daily_trades_count,
             'daily_breaker_active': self._daily_breaker_active,
             'total_breaker_active': self._total_breaker_active,

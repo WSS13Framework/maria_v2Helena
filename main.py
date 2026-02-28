@@ -1,3 +1,15 @@
+
+# --- DEBUG: VERIFICANDO VARIÁVEIS DE AMBIENTE ---
+import os
+from dotenv import load_dotenv
+load_dotenv(override=True)
+api_key = os.getenv('BINANCE_API_KEY')
+api_secret = os.getenv('BINANCE_API_SECRET')
+print('--- DEBUG INFO ---')
+print(f"API Key Carregada: {api_key[:5]}...{api_key[-4:] if api_key else 'VAZIA'}")
+print(f"API Secret Carregada: {'SIM' if api_secret else 'NÃO'}")
+print('------------------\n')
+# --- FIM DO DEBUG ---
 """
 Bot Maria Helena v2 - Ponto de Entrada Principal
 Autor: Marcos - Engenheiro de Software & AI

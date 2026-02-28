@@ -7,7 +7,7 @@ Todas as regras de risco imutáveis do plano VIP estão definidas aqui.
 import os
 from dotenv import load_dotenv
 
-load_dotenv()
+load_dotenv(override=True)
 
 # ============================================================
 # REGRAS DE RISCO IMUTÁVEIS (NÃO ALTERAR SEM APROVAÇÃO)
